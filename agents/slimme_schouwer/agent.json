@@ -1,0 +1,42 @@
+{
+  "name": "De Slimme Schouwer",
+  "slug": "slimme_schouwer",
+  "run_url": "https://<your-domain>/run",
+  "headers_required": [
+    "X-Taskyard-Timestamp",
+    "X-Taskyard-Idempotency-Key",
+    "X-Taskyard-Signature"
+  ],
+  "signing": {
+    "version": "v1",
+    "algorithm": "HMAC-SHA256",
+    "message_template": "{ts}.POST./run.{job_id}.{payload_sha256}",
+    "payload_sha256": {
+      "file": "sha256(raw_file_bytes)",
+      "text": "sha256(utf8(canonical_text))"
+    }
+  },
+  "limits": {
+    "max_upload_mb": 25,
+    "allowed_mime_types": ["image/jpeg", "image/png", "image/webp"],
+    "max_text_chars": 250000,
+    "timeout_seconds": 120
+  },
+  "completion_mode_default": "review",
+  "input": {
+    "multipart_form_fields": {
+      "required": ["job_id"],
+      "one_of": ["input_file", "transcript_file", "input_text", "transcript_text"],
+      "optional": ["completion_mode", "upload_url", "return_pdf_base64"]
+    },
+    "recommended_input_text_json": {
+      "postcode": "1234 AB",
+      "huisnummer": "10",
+      "construction_year": 2008
+    }
+  },
+  "output": {
+    "content_type": "application/pdf",
+    "filename": "opname-rapport-de-slimme-schouwer.pdf"
+  }
+}

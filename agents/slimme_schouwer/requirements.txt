@@ -1,0 +1,11 @@
+streamlit
+google-generativeai
+fpdf
+python-dotenv
+Pillow
+
+# Taskyard API packaging (optional but included)
+fastapi
+uvicorn[standard]
+python-multipart
+requests
